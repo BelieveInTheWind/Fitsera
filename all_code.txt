@@ -1,0 +1,2298 @@
+===== ./fitsera-backend/src/test/java/com/fitsera/fitsera_backend/FitseraBackendApplicationTests.java =====
+package com.fitsera.fitsera_backend;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class FitseraBackendApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
+
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/ChangePasswordRequest.java =====
+package com.fitsera.fitsera_backend.dto;
+
+public class ChangePasswordRequest {
+    private String email;
+    private String newPassword;
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getNewPassword() { return newPassword; }
+    public void setNewPassword(String newPassword) { this.newPassword = newPassword; }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/ProductRequest.java =====
+package com.fitsera.fitsera_backend.dto;
+
+import lombok.Data;
+import java.util.List;
+
+@Data
+public class ProductRequest {
+    private String slug;
+    private String title;
+    private String description;
+    private String brand;
+    private Long categoryId;
+    private List<Long> tagIds;
+    private List<String> images;
+    private String attributes;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/ListingResponse.java =====
+package com.fitsera.fitsera_backend.dto;
+
+import lombok.Data;
+
+@Data
+public class ListingResponse {
+    private Long id;
+    private String sku;
+    private Long productId;
+    private String productTitle;
+    private String size;
+    private String color;
+    private Double pricePerDay;
+    private Double depositAmount;
+    private String status;
+    private Integer conditionScore;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/CartItemResponse.java =====
+package com.fitsera.fitsera_backend.dto;
+
+import java.time.LocalDate;
+
+import lombok.Data;
+
+@Data
+public class CartItemResponse {
+    private Long id;
+    private Long listingId;
+    private String listingSku;
+    private Double pricePerDay;
+    private Integer qty;
+    private LocalDate rentalStart;
+    private LocalDate rentalEnd;
+    private Integer days;
+    private Double totalPrice;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/ListingStatusUpdateRequest.java =====
+package com.fitsera.fitsera_backend.dto;
+
+public class ListingStatusUpdateRequest {
+    private String status;
+    private String reason; 
+
+    public String getStatus() {
+        return status;
+    }
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getReason() {
+        return reason;
+    }
+    public void setReason(String reason) {
+        this.reason = reason;
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/RegisterRequest.java =====
+package com.fitsera.fitsera_backend.dto;
+
+import lombok.Data;
+
+@Data
+public class RegisterRequest {
+    private String email;
+    private String password;
+    private String fullName;
+    private String phone;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/OrderItemResponse.java =====
+package com.fitsera.fitsera_backend.dto;
+
+public class OrderItemResponse {
+    private Long id;
+    private int days;
+    private double price;
+
+    public Long getId() {
+        return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public int getDays() {
+        return days;
+    }
+    public void setDays(int days) {
+        this.days = days;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+    public void setPrice(double price) {
+        this.price = price;
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/OrderResponse.java =====
+package com.fitsera.fitsera_backend.dto;
+
+
+import java.util.List;
+
+public class OrderResponse {
+    private Long id;
+    private String status;
+    private List<OrderItemResponse> items;
+
+    public Long getId() {
+        return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public List<OrderItemResponse> getItems() {
+        return items;
+    }
+    public void setItems(List<OrderItemResponse> items) {
+        this.items = items;
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/ProductResponse.java =====
+package com.fitsera.fitsera_backend.dto;
+
+import lombok.Data;
+import java.util.List;
+
+@Data
+public class ProductResponse {
+    private Long id;
+    private String slug;
+    private String title;
+    private String description;
+    private String brand;
+    private String categoryName;
+    private List<String> tags;
+    private List<String> images;
+    private String attributes;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/ListingRequest.java =====
+package com.fitsera.fitsera_backend.dto;
+
+import lombok.Data;
+
+@Data
+public class ListingRequest {
+    private Long productId;
+    private String sku;
+    private String size;
+    private String color;
+    private Double pricePerDay;
+    private Double depositAmount;
+    private String status; 
+    private Integer conditionScore;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/UserInfo.java =====
+package com.fitsera.fitsera_backend.dto;
+
+import java.util.Set;
+
+import lombok.Data;
+
+@Data
+public class UserInfo {
+    private Long id;
+    private String email;
+    private Set<String> roles;
+    private String fullName;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/AuthResponse.java =====
+package com.fitsera.fitsera_backend.dto;
+
+import lombok.Data;
+
+@Data
+public class AuthResponse {
+    private String accessToken;
+    private String tokenType = "Bearer";
+    private long expiresIn;
+    private UserInfo user;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/AddressRequest.java =====
+package com.fitsera.fitsera_backend.dto;
+
+import lombok.Data;
+
+@Data
+public class AddressRequest {
+    private String label;
+    private String fullAddress;
+    private String province;
+    private String district;
+    private String ward;
+    private String phone;
+    private boolean isDefault;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/CartResponse.java =====
+package com.fitsera.fitsera_backend.dto;
+
+import lombok.Data;
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Data
+public class CartResponse {
+    private Long id;
+    private Long userId;
+    private LocalDateTime updatedAt;
+    private List<CartItemResponse> items;
+    private Double subtotal;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/LoginRequest.java =====
+package com.fitsera.fitsera_backend.dto;
+
+import lombok.Data;
+
+@Data
+public class LoginRequest {
+    private String email;
+    private String password;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/CartItemRequest.java =====
+package com.fitsera.fitsera_backend.dto;
+
+import java.time.LocalDate;
+
+import lombok.Data;
+
+@Data
+public class CartItemRequest {
+    private Long listingId;
+    private LocalDate rentalStart;
+    private LocalDate rentalEnd;
+    private Integer qty; 
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/dto/AddressResponse.java =====
+package com.fitsera.fitsera_backend.dto;
+
+import lombok.Data;
+
+@Data
+public class AddressResponse {
+    private Long id;
+    private String label;
+    private String fullAddress;
+    private String province;
+    private String district;
+    private String ward;
+    private String phone;
+    private boolean isDefault;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/repository/TagRepository.java =====
+package com.fitsera.fitsera_backend.repository;
+
+import com.fitsera.fitsera_backend.model.Tag;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
+public interface TagRepository extends JpaRepository<Tag, Long> {
+    Optional<Tag> findBySlug(String slug);
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/repository/OrderRepository.java =====
+package com.fitsera.fitsera_backend.repository;
+
+import com.fitsera.fitsera_backend.model.Order;
+import com.fitsera.fitsera_backend.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface OrderRepository extends JpaRepository<Order, Long> {
+    List<Order> findByUser(User user);
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/repository/ProductRepository.java =====
+package com.fitsera.fitsera_backend.repository;
+
+import com.fitsera.fitsera_backend.model.Product;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+
+import java.util.Optional;
+
+public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificationExecutor<Product> {
+    Optional<Product> findBySlug(String slug);
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/repository/CartItemRepository.java =====
+package com.fitsera.fitsera_backend.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.fitsera.fitsera_backend.model.CartItem;
+
+public interface CartItemRepository extends JpaRepository<CartItem, Long> {
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/repository/CartRepository.java =====
+package com.fitsera.fitsera_backend.repository;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.fitsera.fitsera_backend.model.Cart;
+import com.fitsera.fitsera_backend.model.User;
+
+public interface CartRepository extends JpaRepository<Cart, Long> {
+    Optional<Cart> findByUser(User user);
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/repository/AddressRepository.java =====
+package com.fitsera.fitsera_backend.repository;
+
+import com.fitsera.fitsera_backend.model.Address;
+import com.fitsera.fitsera_backend.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface AddressRepository extends JpaRepository<Address, Long> {
+    List<Address> findByUser(User user);
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/repository/CategoryRepository.java =====
+package com.fitsera.fitsera_backend.repository;
+
+import com.fitsera.fitsera_backend.model.Category;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
+public interface CategoryRepository extends JpaRepository<Category, Long> {
+    Optional<Category> findBySlug(String slug);
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/repository/ListingBookingRepository.java =====
+package com.fitsera.fitsera_backend.repository;
+
+import java.time.LocalDate;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import com.fitsera.fitsera_backend.model.ListingBooking;
+
+public interface ListingBookingRepository extends JpaRepository<ListingBooking, Long> {
+    @Query("""
+        SELECT COUNT(lb) > 0 FROM ListingBooking lb
+        WHERE lb.listing.id = :listingId
+          AND lb.startDate <= :endDate
+          AND lb.endDate   >= :startDate
+    """)
+    boolean existsOverlap(Long listingId, LocalDate startDate, LocalDate endDate);
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/repository/UserRepository.java =====
+package com.fitsera.fitsera_backend.repository;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.fitsera.fitsera_backend.model.User;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByEmail(String email);
+    boolean existsByEmail(String email);
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/repository/ListingRepository.java =====
+package com.fitsera.fitsera_backend.repository;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import com.fitsera.fitsera_backend.model.Listing;
+
+public interface ListingRepository extends JpaRepository<Listing, Long> {
+    List<Listing> findByProductId(Long productId);
+    List<Listing> findBySize(String size);
+    List<Listing> findByStatus(String status);
+
+    @Query("SELECT l FROM Listing l WHERE l.id NOT IN (" +
+       "SELECT lb.listing.id FROM ListingBooking lb " +
+       "WHERE (lb.startDate <= :endDate AND lb.endDate >= :startDate))")
+    List<Listing> findAvailableListings(@Param("startDate") LocalDate startDate,
+                                    @Param("endDate") LocalDate endDate);
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/config/SecurityConfig.java =====
+package com.fitsera.fitsera_backend.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+public class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .csrf(csrf -> csrf.disable()) 
+            .authorizeHttpRequests(auth -> auth
+                .anyRequest().permitAll() 
+            );
+        return http.build();
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/config/WebConfig.java =====
+package com.fitsera.fitsera_backend.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/**")  
+                .allowedOrigins("http://localhost:5173") 
+                .allowedMethods("GET", "POST", "PUT", "DELETE", "PATCH");
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/security/JwtUtils.java =====
+package com.fitsera.fitsera_backend.security;
+
+import java.security.Key;
+import java.util.Date;
+import java.util.Set;
+
+import org.springframework.stereotype.Component;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jws;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
+
+@Component
+public class JwtUtils {
+    private final Key jwtSecret = Keys.secretKeyFor(SignatureAlgorithm.HS256);
+    private final long jwtExpirationMs = 86400000; 
+
+    public String generateToken(Long userId, String email, Set<String> roles) {
+        return Jwts.builder()
+                .setSubject(userId.toString())
+                .claim("email", email)
+                .claim("roles", roles)
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + jwtExpirationMs))
+                .signWith(jwtSecret)
+                .compact();
+    }
+
+    public Jws<Claims> validate(String token) {
+        return Jwts.parserBuilder().setSigningKey(jwtSecret).build().parseClaimsJws(token);
+    }
+
+    public Long getUserId(String token) {
+        return Long.parseLong(validate(token).getBody().getSubject());
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/FitseraBackendApplication.java =====
+package com.fitsera.fitsera_backend;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class FitseraBackendApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(FitseraBackendApplication.class, args);
+	}
+
+}
+
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/controller/ProductController.java =====
+package com.fitsera.fitsera_backend.controller;
+
+import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.fitsera.fitsera_backend.dto.ProductRequest;
+import com.fitsera.fitsera_backend.dto.ProductResponse;
+import com.fitsera.fitsera_backend.service.ProductService;
+
+@RestController
+@RequestMapping("/api/v1/products")
+public class ProductController {
+    private final ProductService productService;
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
+    @GetMapping
+    public ResponseEntity<Page<ProductResponse>> getProducts(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "id") String sort,
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) Long categoryId,
+            @RequestParam(required = false) Double priceMin,
+            @RequestParam(required = false) Double priceMax
+    ) {
+        return ResponseEntity.ok(productService.getProducts(page, size, sort, q, categoryId, priceMin, priceMax));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProductResponse> getProduct(@PathVariable Long id) {
+        return ResponseEntity.ok(productService.getProduct(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<ProductResponse> createProduct(@RequestBody ProductRequest request) {
+        return ResponseEntity.ok(productService.createProduct(request));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductResponse> updateProduct(@PathVariable Long id,
+                                                         @RequestBody ProductRequest request) {
+        return ResponseEntity.ok(productService.updateProduct(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
+        productService.deleteProduct(id);
+        return ResponseEntity.noContent().build();
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/controller/OrderController.java =====
+package com.fitsera.fitsera_backend.controller;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.fitsera.fitsera_backend.dto.OrderResponse;
+import com.fitsera.fitsera_backend.model.Order;
+import com.fitsera.fitsera_backend.service.OrderService;
+
+@RestController
+@RequestMapping("/api/v1/orders")
+public class OrderController {
+
+    private final OrderService orderService;
+
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
+
+    @PostMapping("/{userId}")
+    public ResponseEntity<OrderResponse> createOrder(
+            @PathVariable Long userId,
+            @RequestBody Order order) {
+        return ResponseEntity.ok(orderService.createOrder(userId, order));
+    }
+
+    @GetMapping("/{userId}")
+    public ResponseEntity<List<OrderResponse>> getOrders(@PathVariable Long userId) {
+        return ResponseEntity.ok(orderService.getOrdersByUser(userId));
+    }
+
+    @GetMapping("/orders/{userId}/{orderId}")
+    public ResponseEntity<OrderResponse> getOrderDetail(
+            @PathVariable Long userId,
+            @PathVariable Long orderId) {
+        return ResponseEntity.ok(orderService.getOrderDetail(userId, orderId));
+    }
+
+    @PatchMapping("/orders/{orderId}/status")
+    public ResponseEntity<OrderResponse> updateOrderStatus(
+            @PathVariable Long orderId,
+            @RequestParam String status) {
+        return ResponseEntity.ok(orderService.updateOrderStatus(orderId, status));
+    }
+
+    @DeleteMapping("/orders/{orderId}")
+    public ResponseEntity<Void> deleteOrder(@PathVariable Long orderId) {
+        orderService.deleteOrder(orderId);
+        return ResponseEntity.noContent().build();
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/controller/CartController.java =====
+package com.fitsera.fitsera_backend.controller;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.fitsera.fitsera_backend.dto.CartItemRequest;
+import com.fitsera.fitsera_backend.dto.CartResponse;
+import com.fitsera.fitsera_backend.model.User;
+import com.fitsera.fitsera_backend.repository.UserRepository;
+import com.fitsera.fitsera_backend.service.CartService;
+
+@RestController
+@RequestMapping("/api/v1/cart")
+public class CartController {
+    private final CartService cartService;
+    private final UserRepository userRepository;
+
+    public CartController(CartService cartService, UserRepository userRepository) {
+        this.cartService = cartService;
+        this.userRepository = userRepository;
+    }
+
+    private User me(Authentication auth) {
+        String email = auth.getName(); 
+        return userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
+    }
+
+    @GetMapping
+    public ResponseEntity<CartResponse> getMyCart(Authentication auth) {
+        return ResponseEntity.ok(cartService.getMyCart(me(auth)));
+    }
+
+    @PostMapping("/items")
+    public ResponseEntity<CartResponse> addItem(@RequestBody CartItemRequest req, Authentication auth) {
+        return ResponseEntity.ok(cartService.addItem(me(auth), req));
+    }
+
+    @PutMapping("/items/{itemId}")
+    public ResponseEntity<CartResponse> updateItem(@PathVariable Long itemId,
+                                                   @RequestBody CartItemRequest req,
+                                                   Authentication auth) {
+        return ResponseEntity.ok(cartService.updateItem(me(auth), itemId, req));
+    }
+
+    @DeleteMapping("/items/{itemId}")
+    public ResponseEntity<CartResponse> removeItem(@PathVariable Long itemId, Authentication auth) {
+        return ResponseEntity.ok(cartService.removeItem(me(auth), itemId));
+    }
+
+    @DeleteMapping
+    public ResponseEntity<Void> clear(Authentication auth) {
+        cartService.clear(me(auth));
+        return ResponseEntity.noContent().build();
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/controller/AuthController.java =====
+package com.fitsera.fitsera_backend.controller;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.fitsera.fitsera_backend.dto.AuthResponse;
+import com.fitsera.fitsera_backend.dto.ChangePasswordRequest;
+import com.fitsera.fitsera_backend.dto.LoginRequest;
+import com.fitsera.fitsera_backend.dto.RegisterRequest;
+import com.fitsera.fitsera_backend.dto.UserInfo;
+import com.fitsera.fitsera_backend.service.AuthService;
+
+@CrossOrigin(origins = "http://localhost:5173")
+@RestController
+@RequestMapping("/api/v1/auth")
+public class AuthController {
+
+    private final AuthService authService;
+
+    public AuthController(AuthService authService) {
+        this.authService = authService;
+    }
+
+    @PostMapping("/register")
+    public ResponseEntity<UserInfo> register(@RequestBody RegisterRequest req) {
+        return ResponseEntity.status(201).body(authService.register(req));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest req) {
+        return ResponseEntity.ok(authService.login(req));
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<UserInfo> me(@RequestHeader("Authorization") String authHeader) {
+        String token = authHeader.replace("Bearer ", "");
+        Long userId = authService.getJwtUtils().getUserId(token);
+        return ResponseEntity.ok(authService.getMe(userId));
+    }
+
+    @PatchMapping("/change-password")
+    public ResponseEntity<String> changePassword(@RequestBody ChangePasswordRequest req) {
+        boolean updated = authService.changePassword(req);
+        if (updated) {
+            return ResponseEntity.ok("Password updated successfully");
+        } else {
+            return ResponseEntity.badRequest().body("User not found or update failed");
+        }
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/controller/CategoryTagController.java =====
+package com.fitsera.fitsera_backend.controller;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.fitsera.fitsera_backend.model.Category;
+import com.fitsera.fitsera_backend.model.Tag;
+import com.fitsera.fitsera_backend.service.CategoryTagService;
+
+@RestController
+@RequestMapping("/api/v1")
+public class CategoryTagController {
+
+    private final CategoryTagService categoryTagService;
+
+    public CategoryTagController(CategoryTagService categoryTagService) {
+        this.categoryTagService = categoryTagService;
+    }
+
+    @GetMapping("/categories")
+    public ResponseEntity<List<Category>> getCategories() {
+        return ResponseEntity.ok(categoryTagService.getAllCategories());
+    }
+
+    @PostMapping("/categories")
+    public ResponseEntity<Category> createCategory(@RequestBody Category category) {
+        return ResponseEntity.ok(categoryTagService.createCategory(category));
+    }
+
+    
+    @GetMapping("/tags")
+    public ResponseEntity<List<Tag>> getTags() {
+        return ResponseEntity.ok(categoryTagService.getAllTags());
+    }
+
+    @PostMapping("/tags")
+    public ResponseEntity<Tag> createTag(@RequestBody Tag tag) {
+        return ResponseEntity.ok(categoryTagService.createTag(tag));
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/controller/UserController.java =====
+package com.fitsera.fitsera_backend.controller;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.fitsera.fitsera_backend.dto.AddressRequest;
+import com.fitsera.fitsera_backend.dto.AddressResponse;
+import com.fitsera.fitsera_backend.dto.UserInfo;
+import com.fitsera.fitsera_backend.model.User;
+import com.fitsera.fitsera_backend.service.AddressService;
+import com.fitsera.fitsera_backend.service.UserService;
+
+@RestController
+@RequestMapping("/api/v1/users")
+public class UserController {
+
+    private final UserService userService;
+    private final AddressService addressService;
+
+    public UserController(UserService userService, AddressService addressService) {
+        this.userService = userService;
+        this.addressService = addressService;
+    }
+
+    @GetMapping("/{userId}")
+    public ResponseEntity<UserInfo> getUser(@PathVariable Long userId) {
+        return ResponseEntity.ok(userService.getUser(userId));
+    }
+
+    @PutMapping("/{userId}")
+    public ResponseEntity<User> updateUser(@PathVariable Long userId, @RequestBody User update) {
+        return ResponseEntity.ok(userService.updateUser(userId, update));
+    }
+
+    @GetMapping("/{userId}/addresses")
+    public ResponseEntity<List<AddressResponse>> getAddresses(@PathVariable Long userId) {
+        return ResponseEntity.ok(addressService.getUserAddresses(userId));
+    }
+
+    @PostMapping("/{userId}/addresses")
+    public ResponseEntity<AddressResponse> addAddress(@PathVariable Long userId, @RequestBody AddressRequest req) {
+        return ResponseEntity.status(201).body(addressService.addAddress(userId, req));
+    }
+
+    @PutMapping("/{userId}/addresses/{addrId}")
+    public ResponseEntity<AddressResponse> updateAddress(
+            @PathVariable Long userId,
+            @PathVariable Long addrId,
+            @RequestBody AddressRequest req) {
+        return ResponseEntity.ok(addressService.updateAddress(userId, addrId, req));
+    }
+
+    @DeleteMapping("/{userId}/addresses/{addrId}")
+    public ResponseEntity<Void> deleteAddress(
+            @PathVariable Long userId,
+            @PathVariable Long addrId) {
+        addressService.deleteAddress(userId, addrId);
+        return ResponseEntity.noContent().build();
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/controller/ListingController.java =====
+package com.fitsera.fitsera_backend.controller;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.fitsera.fitsera_backend.dto.ListingRequest;
+import com.fitsera.fitsera_backend.dto.ListingResponse;
+import com.fitsera.fitsera_backend.model.Listing;
+import com.fitsera.fitsera_backend.service.ListingService;
+
+@RestController
+@RequestMapping("/api/v1/listings")
+public class ListingController {
+    private final ListingService listingService;
+
+    public ListingController(ListingService listingService) {
+        this.listingService = listingService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ListingResponse>> getListings() {
+        return ResponseEntity.ok(listingService.getAllListings());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ListingResponse> getListing(@PathVariable Long id) {
+        return ResponseEntity.ok(listingService.getListing(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<ListingResponse> createListing(@RequestBody ListingRequest request) {
+        return ResponseEntity.ok(listingService.createListing(request));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Listing> updateListing(@PathVariable Long id,
+                                                @RequestBody Listing listing) {
+        return ResponseEntity.ok(listingService.updateListing(id, listing));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteListing(@PathVariable Long id) {
+        listingService.deleteListing(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/filter")
+    public ResponseEntity<List<Listing>> filterListings(
+            @RequestParam(required = false) Long productId,
+            @RequestParam(required = false) String size,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) String from,
+            @RequestParam(required = false) String to
+    ) {
+        LocalDate startDate = (from != null) ? LocalDate.parse(from) : null;
+        LocalDate endDate = (to != null) ? LocalDate.parse(to) : null;
+        return ResponseEntity.ok(listingService.filterListings(productId, size, status, startDate, endDate));
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/model/Order.java =====
+package com.fitsera.fitsera_backend.model;
+
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "orders")
+public class Order {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String status; 
+
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<OrderItem> items;
+
+    public Long getId() {
+        return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public User getUser() {
+        return user;
+    }
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public List<OrderItem> getItems() {
+        return items;
+    }
+    public void setItems(List<OrderItem> items) {
+        this.items = items;
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/model/OrderItem.java =====
+package com.fitsera.fitsera_backend.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "order_items")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class OrderItem {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "order_id", nullable = false)
+    private Order order;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "listing_id", nullable = false)
+    private Listing listing;
+
+    private int days;       
+    private double price;   
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/model/ListingStatus.java =====
+package com.fitsera.fitsera_backend.model;
+
+public enum ListingStatus {
+    AVAILABLE,
+    RENTED,
+    MAINTENANCE,
+    BLOCKED
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/model/Product.java =====
+package com.fitsera.fitsera_backend.model;
+
+import java.util.List;
+
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "products")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Product {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String slug;
+
+    @Column(nullable = false)
+    private String title;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    private String brand;
+
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
+
+    @ManyToMany
+    @JoinTable(
+            name = "product_tags",
+            joinColumns = @JoinColumn(name = "product_id"),
+            inverseJoinColumns = @JoinColumn(name = "tag_id")
+    )
+    private List<Tag> tags;
+
+    @ElementCollection
+    @CollectionTable(name = "product_images", joinColumns = @JoinColumn(name = "product_id"))
+    @Column(name = "image_url")
+    private List<String> images;
+
+    @Column(columnDefinition = "TEXT")
+    private String attributes; 
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/model/ListingBooking.java =====
+package com.fitsera.fitsera_backend.model;
+
+import java.time.LocalDate;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "listing_bookings")
+public class ListingBooking {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private LocalDate startDate;
+    private LocalDate endDate;
+
+    @ManyToOne
+    @JoinColumn(name = "listing_id", nullable = false)
+    private Listing listing;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/model/Tag.java =====
+package com.fitsera.fitsera_backend.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "tags")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Tag {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String name;
+
+    @Column(nullable = false, unique = true)
+    private String slug;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/model/Category.java =====
+package com.fitsera.fitsera_backend.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.List;
+
+@Entity
+@Table(name = "categories")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Category {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String name;
+
+    @Column(nullable = false, unique = true)
+    private String slug;
+
+    @ManyToOne
+    @JoinColumn(name = "parent_id")
+    private Category parent;
+
+    @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL)
+    private List<Category> children;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/model/Listing.java =====
+package com.fitsera.fitsera_backend.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "listings")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Listing {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String sku;  
+
+    @ManyToOne
+    @JoinColumn(name = "product_id", nullable = false)
+    private Product product;
+
+    private String size;
+    private String color;
+
+    private Double pricePerDay;
+    private Double depositAmount;
+
+    @Enumerated(EnumType.STRING)
+    private ListingStatus status; 
+
+    private Integer conditionScore; 
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/model/User.java =====
+package com.fitsera.fitsera_backend.model;
+
+import java.util.Set;
+
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "users", uniqueConstraints = {
+    @UniqueConstraint(columnNames = "email")
+})
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    @Column(nullable = false)
+    private String password;
+
+    private String fullName;
+    private String phone;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"))
+    @Column(name = "role")
+    private Set<String> roles;
+
+    @Column
+    private String avatarUrl;
+
+    @Column(length = 500)
+    private String bio;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/model/CartItem.java =====
+package com.fitsera.fitsera_backend.model;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity @Table(name = "cart_items")
+@Data @NoArgsConstructor @AllArgsConstructor
+public class CartItem {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "cart_id", nullable = false)
+    private Cart cart;
+
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "listing_id", nullable = false)
+    private Listing listing;
+
+    private LocalDate rentalStart;
+    private LocalDate rentalEnd;
+    private int qty;
+
+    private double pricePerDay;
+
+    public int getDays() {
+        if (rentalStart == null || rentalEnd == null) return 0;
+        long d = ChronoUnit.DAYS.between(rentalStart, rentalEnd) + 1; 
+        return (int) Math.max(d, 0);
+    }
+
+    public double getTotalPrice() {
+        return getDays() * pricePerDay * Math.max(qty, 1);
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/model/Address.java =====
+package com.fitsera.fitsera_backend.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "addresses")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Address {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    private String label; 
+    private String fullAddress; 
+    private String province;
+    private String district;
+    private String ward;
+    private String phone;
+
+    private boolean isDefault;
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/model/Cart.java =====
+package com.fitsera.fitsera_backend.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity @Table(name = "carts")
+@Data @NoArgsConstructor @AllArgsConstructor
+public class Cart {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @OneToOne(optional = false)
+    @JoinColumn(name = "user_id", unique = true, nullable = false)
+    private User user;
+
+    private LocalDateTime updatedAt;
+
+    @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<CartItem> items = new ArrayList<>();
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/service/CategoryTagService.java =====
+package com.fitsera.fitsera_backend.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.fitsera.fitsera_backend.model.Category;
+import com.fitsera.fitsera_backend.model.Tag;
+import com.fitsera.fitsera_backend.repository.CategoryRepository;
+import com.fitsera.fitsera_backend.repository.TagRepository;
+
+@Service
+public class CategoryTagService {
+    private final CategoryRepository categoryRepository;
+    private final TagRepository tagRepository;
+
+    public CategoryTagService(CategoryRepository categoryRepository, TagRepository tagRepository) {
+        this.categoryRepository = categoryRepository;
+        this.tagRepository = tagRepository;
+    }
+
+    public List<Category> getAllCategories() {
+        return categoryRepository.findAll();
+    }
+
+    public Category createCategory(Category category) {
+        return categoryRepository.save(category);
+    }
+
+    public List<Tag> getAllTags() {
+        return tagRepository.findAll();
+    }
+
+    public Tag createTag(Tag tag) {
+        return tagRepository.save(tag);
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/service/UserService.java =====
+package com.fitsera.fitsera_backend.service;
+
+import com.fitsera.fitsera_backend.dto.UserInfo;
+import com.fitsera.fitsera_backend.model.User;
+import com.fitsera.fitsera_backend.repository.UserRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+public class UserService {
+    private final UserRepository userRepository;
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    public UserInfo getUser(Long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        UserInfo info = new UserInfo();
+        info.setId(user.getId());
+        info.setEmail(user.getEmail());
+        info.setFullName(user.getFullName());
+        info.setRoles(user.getRoles());
+        return info;
+    }
+
+    public User updateUser(Long userId, User update) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        user.setFullName(update.getFullName());
+        user.setPhone(update.getPhone());
+        user.setAvatarUrl(update.getAvatarUrl());
+        user.setBio(update.getBio());
+
+        return userRepository.save(user);
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/service/CartService.java =====
+package com.fitsera.fitsera_backend.service;
+
+import java.time.LocalDateTime;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.fitsera.fitsera_backend.dto.CartItemRequest;
+import com.fitsera.fitsera_backend.dto.CartItemResponse;
+import com.fitsera.fitsera_backend.dto.CartResponse;
+import com.fitsera.fitsera_backend.model.Cart;
+import com.fitsera.fitsera_backend.model.CartItem;
+import com.fitsera.fitsera_backend.model.Listing;
+import com.fitsera.fitsera_backend.model.User;
+import com.fitsera.fitsera_backend.repository.CartItemRepository;
+import com.fitsera.fitsera_backend.repository.CartRepository;
+import com.fitsera.fitsera_backend.repository.ListingBookingRepository;
+import com.fitsera.fitsera_backend.repository.ListingRepository;
+import com.fitsera.fitsera_backend.repository.UserRepository;
+
+@Service
+public class CartService {
+    private final CartRepository cartRepository;
+    private final CartItemRepository cartItemRepository;
+    private final UserRepository userRepository;
+    private final ListingRepository listingRepository;
+    private final ListingBookingRepository listingBookingRepository; 
+
+    public CartService(CartRepository cartRepository,
+                       CartItemRepository cartItemRepository,
+                       UserRepository userRepository,
+                       ListingRepository listingRepository,
+                       ListingBookingRepository listingBookingRepository) {
+        this.cartRepository = cartRepository;
+        this.cartItemRepository = cartItemRepository;
+        this.userRepository = userRepository;
+        this.listingRepository = listingRepository;
+        this.listingBookingRepository = listingBookingRepository;
+    }
+
+    private Cart getOrCreateCart(User user) {
+        return cartRepository.findByUser(user).orElseGet(() -> {
+            Cart c = new Cart();
+            c.setUser(user);
+            c.setUpdatedAt(LocalDateTime.now());
+            return cartRepository.save(c);
+        });
+    }
+
+    public CartResponse getMyCart(User user) {
+        Cart cart = getOrCreateCart(user);
+        return toResponse(cart);
+    }
+
+    @Transactional
+    public CartResponse addItem(User user, CartItemRequest req) {
+        if (req.getRentalStart() == null || req.getRentalEnd() == null || !req.getRentalEnd().isAfter(req.getRentalStart().minusDays(0))) {
+            throw new RuntimeException("Invalid date range");
+        }
+        Listing listing = listingRepository.findById(req.getListingId())
+                .orElseThrow(() -> new RuntimeException("Listing not found"));
+
+        boolean conflict = listingBookingRepository.existsOverlap(
+                listing.getId(), req.getRentalStart(), req.getRentalEnd()
+        );
+        if (conflict) throw new RuntimeException("Listing not available in requested range");
+
+        Cart cart = getOrCreateCart(user);
+
+        CartItem item = new CartItem();
+        item.setCart(cart);
+        item.setListing(listing);
+        item.setRentalStart(req.getRentalStart());
+        item.setRentalEnd(req.getRentalEnd());
+        item.setQty(req.getQty() == null || req.getQty() < 1 ? 1 : req.getQty());
+        item.setPricePerDay(listing.getPricePerDay());
+
+        cart.getItems().add(item);
+        cart.setUpdatedAt(LocalDateTime.now());
+        Cart saved = cartRepository.save(cart); 
+
+        return toResponse(saved);
+    }
+
+    @Transactional
+    public CartResponse updateItem(User user, Long itemId, CartItemRequest req) {
+        Cart cart = getOrCreateCart(user);
+        CartItem item = cart.getItems().stream()
+                .filter(i -> i.getId().equals(itemId))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Cart item not found"));
+
+        if (req.getRentalStart() != null) item.setRentalStart(req.getRentalStart());
+        if (req.getRentalEnd() != null)   item.setRentalEnd(req.getRentalEnd());
+        if (req.getQty() != null && req.getQty() > 0) item.setQty(req.getQty());
+
+        if (item.getRentalStart() == null || item.getRentalEnd() == null ||
+                !item.getRentalEnd().isAfter(item.getRentalStart().minusDays(0))) {
+            throw new RuntimeException("Invalid date range");
+        }
+
+        boolean conflict = listingBookingRepository.existsOverlap(
+                item.getListing().getId(), item.getRentalStart(), item.getRentalEnd()
+        );
+        if (conflict) throw new RuntimeException("Listing not available in requested range");
+
+        cart.setUpdatedAt(LocalDateTime.now());
+        Cart saved = cartRepository.save(cart);
+        return toResponse(saved);
+    }
+
+    @Transactional
+    public CartResponse removeItem(User user, Long itemId) {
+        Cart cart = getOrCreateCart(user);
+        cart.getItems().removeIf(i -> i.getId().equals(itemId));
+        cart.setUpdatedAt(LocalDateTime.now());
+        Cart saved = cartRepository.save(cart);
+        return toResponse(saved);
+    }
+
+    @Transactional
+    public void clear(User user) {
+        Cart cart = getOrCreateCart(user);
+        cart.getItems().clear();
+        cart.setUpdatedAt(LocalDateTime.now());
+        cartRepository.save(cart);
+    }
+
+    private CartResponse toResponse(Cart cart) {
+        CartResponse res = new CartResponse();
+        res.setId(cart.getId());
+        res.setUserId(cart.getUser().getId());
+        res.setUpdatedAt(cart.getUpdatedAt());
+
+        var items = cart.getItems().stream().map(i -> {
+            CartItemResponse ir = new CartItemResponse();
+            ir.setId(i.getId());
+            ir.setListingId(i.getListing().getId());
+            ir.setListingSku(i.getListing().getSku());
+            ir.setPricePerDay(i.getPricePerDay());
+            ir.setQty(i.getQty());
+            ir.setRentalStart(i.getRentalStart());
+            ir.setRentalEnd(i.getRentalEnd());
+            ir.setDays(i.getDays());
+            ir.setTotalPrice(i.getTotalPrice());
+            return ir;
+        }).collect(Collectors.toList());
+        res.setItems(items);
+        res.setSubtotal(items.stream().mapToDouble(CartItemResponse::getTotalPrice).sum());
+        return res;
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/service/ProductService.java =====
+package com.fitsera.fitsera_backend.service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Service;
+
+import com.fitsera.fitsera_backend.dto.ProductRequest;
+import com.fitsera.fitsera_backend.dto.ProductResponse;
+import com.fitsera.fitsera_backend.model.Category;
+import com.fitsera.fitsera_backend.model.Product;
+import com.fitsera.fitsera_backend.model.Tag;
+import com.fitsera.fitsera_backend.repository.CategoryRepository;
+import com.fitsera.fitsera_backend.repository.ProductRepository;
+import com.fitsera.fitsera_backend.repository.TagRepository;
+
+import jakarta.persistence.criteria.Predicate;
+
+@Service
+public class ProductService {
+    private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
+    private final TagRepository tagRepository;
+
+    public ProductService(ProductRepository productRepository,
+                          CategoryRepository categoryRepository,
+                          TagRepository tagRepository) {
+        this.productRepository = productRepository;
+        this.categoryRepository = categoryRepository;
+        this.tagRepository = tagRepository;
+    }
+
+    // CREATE
+    public ProductResponse createProduct(ProductRequest request) {
+        Category category = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -> new RuntimeException("Category not found"));
+
+        List<Tag> tags = tagRepository.findAllById(request.getTagIds());
+
+        Product product = Product.builder()
+                .slug(request.getSlug())
+                .title(request.getTitle())
+                .description(request.getDescription())
+                .brand(request.getBrand())
+                .category(category)
+                .tags(tags)
+                .images(request.getImages())
+                .attributes(request.getAttributes())
+                .build();
+
+        Product saved = productRepository.save(product);
+        return mapToResponse(saved);
+    }
+
+    public Page<ProductResponse> getProducts(int page, int size, String sort,
+                                             String q, Long categoryId,
+                                             Double priceMin, Double priceMax) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sort).ascending());
+
+        Specification<Product> spec = (root, query, cb) -> {
+            Predicate p = cb.conjunction();
+
+            if (q != null && !q.isEmpty()) {
+                p = cb.and(p, cb.like(cb.lower(root.get("title")), "%" + q.toLowerCase() + "%"));
+            }
+
+            if (categoryId != null) {
+                p = cb.and(p, cb.equal(root.get("category").get("id"), categoryId));
+            }
+
+            if (priceMin != null) {
+                p = cb.and(p, cb.greaterThanOrEqualTo(root.get("id"), priceMin.longValue()));
+            }
+
+            if (priceMax != null) {
+                p = cb.and(p, cb.lessThanOrEqualTo(root.get("id"), priceMax.longValue()));
+            }
+
+            return p;
+        };
+
+        Page<Product> products = productRepository.findAll(spec, pageable);
+        return products.map(this::mapToResponse);
+    }
+
+    public ProductResponse getProduct(Long id) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Product not found"));
+        return mapToResponse(product);
+    }
+
+    public ProductResponse updateProduct(Long id, ProductRequest request) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Product not found"));
+
+        Category category = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -> new RuntimeException("Category not found"));
+
+        List<Tag> tags = tagRepository.findAllById(request.getTagIds());
+
+        product.setSlug(request.getSlug());
+        product.setTitle(request.getTitle());
+        product.setDescription(request.getDescription());
+        product.setBrand(request.getBrand());
+        product.setCategory(category);
+        product.setTags(tags);
+        product.setImages(request.getImages());
+        product.setAttributes(request.getAttributes());
+
+        Product updated = productRepository.save(product);
+        return mapToResponse(updated);
+    }
+
+    public void deleteProduct(Long id) {
+        if (!productRepository.existsById(id)) {
+            throw new RuntimeException("Product not found");
+        }
+        productRepository.deleteById(id);
+    }
+
+    private ProductResponse mapToResponse(Product product) {
+        ProductResponse res = new ProductResponse();
+        res.setId(product.getId());
+        res.setSlug(product.getSlug());
+        res.setTitle(product.getTitle());
+        res.setDescription(product.getDescription());
+        res.setBrand(product.getBrand());
+        res.setCategoryName(product.getCategory().getName());
+        res.setTags(product.getTags().stream().map(Tag::getName).collect(Collectors.toList()));
+        res.setImages(product.getImages());
+        res.setAttributes(product.getAttributes());
+        return res;
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/service/OrderService.java =====
+package com.fitsera.fitsera_backend.service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.fitsera.fitsera_backend.dto.OrderItemResponse;
+import com.fitsera.fitsera_backend.dto.OrderResponse;
+import com.fitsera.fitsera_backend.model.Listing;
+import com.fitsera.fitsera_backend.model.Order;
+import com.fitsera.fitsera_backend.model.User;
+import com.fitsera.fitsera_backend.repository.ListingRepository;
+import com.fitsera.fitsera_backend.repository.OrderRepository;
+import com.fitsera.fitsera_backend.repository.UserRepository;
+
+@Service
+public class OrderService {
+    private final OrderRepository orderRepository;
+    private final UserRepository userRepository;
+    private final ListingRepository listingRepository;
+
+    public OrderService(OrderRepository orderRepository, UserRepository userRepository, ListingRepository listingRepository) {
+        this.orderRepository = orderRepository;
+        this.userRepository = userRepository;
+        this.listingRepository = listingRepository;
+    }
+
+    @Transactional
+    public OrderResponse createOrder(Long userId, Order order) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        order.setUser(user);
+        order.setStatus(order.getStatus() != null ? order.getStatus() : "PENDING");
+
+        order.getItems().forEach(item -> {
+            item.setOrder(order);
+
+            Listing listing = listingRepository.findById(item.getListing().getId())
+                    .orElseThrow(() -> new RuntimeException("Listing not found"));
+            item.setListing(listing);
+
+            item.setPrice(item.getDays() * listing.getPricePerDay());
+        });
+
+        Order savedOrder = orderRepository.save(order);
+        return mapToResponse(savedOrder);
+    }
+
+    public List<OrderResponse> getOrdersByUser(Long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        return orderRepository.findByUser(user)
+                .stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+
+    private OrderResponse mapToResponse(Order order) {
+        OrderResponse response = new OrderResponse();
+        response.setId(order.getId());
+        response.setStatus(order.getStatus());
+
+        List<OrderItemResponse> itemResponses = order.getItems()
+                .stream()
+                .map(item -> {
+                    OrderItemResponse i = new OrderItemResponse();
+                    i.setId(item.getId());
+                    i.setDays(item.getDays());
+                    i.setPrice(item.getPrice());
+                    return i;
+                })
+                .collect(Collectors.toList());
+
+        response.setItems(itemResponses);
+        return response;
+    }
+
+    public OrderResponse getOrderDetail(Long userId, Long orderId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new RuntimeException("Order not found"));
+
+        if (!order.getUser().getId().equals(user.getId())) {
+            throw new RuntimeException("Unauthorized to view this order");
+        }
+
+        return mapToResponse(order);
+    }
+
+    public OrderResponse updateOrderStatus(Long orderId, String status) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new RuntimeException("Order not found"));
+
+        order.setStatus(status);
+        Order saved = orderRepository.save(order);
+
+        return mapToResponse(saved);
+    }
+
+    public void deleteOrder(Long orderId) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new RuntimeException("Order not found"));
+
+        if (!"PENDING".equals(order.getStatus())) {
+            throw new RuntimeException("Only PENDING orders can be deleted");
+        }
+
+        orderRepository.delete(order);
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/service/AuthService.java =====
+package com.fitsera.fitsera_backend.service;
+
+import java.util.Set;
+
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import com.fitsera.fitsera_backend.dto.AuthResponse;
+import com.fitsera.fitsera_backend.dto.ChangePasswordRequest;
+import com.fitsera.fitsera_backend.dto.LoginRequest;
+import com.fitsera.fitsera_backend.dto.RegisterRequest;
+import com.fitsera.fitsera_backend.dto.UserInfo;
+import com.fitsera.fitsera_backend.model.User;
+import com.fitsera.fitsera_backend.repository.UserRepository;
+import com.fitsera.fitsera_backend.security.JwtUtils;
+
+@Service
+public class AuthService {
+
+    private final UserRepository userRepository;
+    private final JwtUtils jwtUtils;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+
+    public AuthService(UserRepository userRepository, JwtUtils jwtUtils) {
+        this.userRepository = userRepository;
+        this.jwtUtils = jwtUtils;
+    }
+
+    public UserInfo register(RegisterRequest req) {
+        if (userRepository.existsByEmail(req.getEmail())) {
+            throw new RuntimeException("Email already exists");
+        }
+        User user = User.builder()
+                .email(req.getEmail())
+                .password(passwordEncoder.encode(req.getPassword()))
+                .fullName(req.getFullName())
+                .phone(req.getPhone())
+                .roles(Set.of("ROLE_USER"))
+                .build();
+        user = userRepository.save(user);
+
+        UserInfo info = new UserInfo();
+        info.setId(user.getId());
+        info.setEmail(user.getEmail());
+        info.setFullName(user.getFullName());
+        info.setRoles(user.getRoles());
+        return info;
+    }
+
+    public AuthResponse login(LoginRequest req) {
+        User user = userRepository.findByEmail(req.getEmail())
+                .orElseThrow(() -> new RuntimeException("Invalid credentials"));
+
+        if (!passwordEncoder.matches(req.getPassword(), user.getPassword())) {
+            throw new RuntimeException("Invalid credentials");
+        }
+
+        String token = jwtUtils.generateToken(user.getId(), user.getEmail(), user.getRoles());
+
+        AuthResponse res = new AuthResponse();
+        res.setAccessToken(token);
+        res.setExpiresIn(86400);
+        UserInfo info = new UserInfo();
+        info.setId(user.getId());
+        info.setEmail(user.getEmail());
+        info.setFullName(user.getFullName());
+        info.setRoles(user.getRoles());
+        res.setUser(info);
+        return res;
+    }
+
+    public UserInfo getMe(Long userId) {
+    User user = userRepository.findById(userId)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+
+    UserInfo info = new UserInfo();
+    info.setId(user.getId());
+    info.setEmail(user.getEmail());
+    info.setFullName(user.getFullName());
+    info.setRoles(user.getRoles());
+    return info;
+    }
+
+    public JwtUtils getJwtUtils() {
+    return jwtUtils;
+    }
+
+    public boolean changePassword(ChangePasswordRequest req) {
+        return userRepository.findByEmail(req.getEmail())
+                .map(user -> {
+                    user.setPassword(passwordEncoder.encode(req.getNewPassword()));
+                    userRepository.save(user);
+                    return true;
+                })
+                .orElse(false);
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/service/AddressService.java =====
+package com.fitsera.fitsera_backend.service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Service;
+
+import com.fitsera.fitsera_backend.dto.AddressRequest;
+import com.fitsera.fitsera_backend.dto.AddressResponse;
+import com.fitsera.fitsera_backend.model.Address;
+import com.fitsera.fitsera_backend.model.User;
+import com.fitsera.fitsera_backend.repository.AddressRepository;
+import com.fitsera.fitsera_backend.repository.UserRepository;
+
+@Service
+public class AddressService {
+    private final AddressRepository addressRepository;
+    private final UserRepository userRepository;
+
+    public AddressService(AddressRepository addressRepository, UserRepository userRepository) {
+        this.addressRepository = addressRepository;
+        this.userRepository = userRepository;
+    }
+
+    public List<AddressResponse> getUserAddresses(Long userId) {
+        User user = userRepository.findById(userId).orElseThrow();
+        return addressRepository.findByUser(user).stream().map(this::mapToResponse).collect(Collectors.toList());
+    }
+
+    public AddressResponse addAddress(Long userId, AddressRequest req) {
+        User user = userRepository.findById(userId).orElseThrow();
+        Address address = Address.builder()
+                .user(user)
+                .label(req.getLabel())
+                .fullAddress(req.getFullAddress())
+                .province(req.getProvince())
+                .district(req.getDistrict())
+                .ward(req.getWard())
+                .phone(req.getPhone())
+                .isDefault(req.isDefault())
+                .build();
+        return mapToResponse(addressRepository.save(address));
+    }
+
+    public AddressResponse updateAddress(Long userId, Long addressId, AddressRequest req) {
+        Address address = addressRepository.findById(addressId).orElseThrow();
+        if (!address.getUser().getId().equals(userId)) {
+            throw new RuntimeException("Unauthorized to update address");
+        }
+        address.setLabel(req.getLabel());
+        address.setFullAddress(req.getFullAddress());
+        address.setProvince(req.getProvince());
+        address.setDistrict(req.getDistrict());
+        address.setWard(req.getWard());
+        address.setPhone(req.getPhone());
+        address.setDefault(req.isDefault());
+
+        return mapToResponse(addressRepository.save(address));
+    }
+
+    public void deleteAddress(Long userId, Long addressId) {
+        Address address = addressRepository.findById(addressId).orElseThrow();
+        if (!address.getUser().getId().equals(userId)) {
+            throw new RuntimeException("Unauthorized to delete address");
+        }
+        addressRepository.delete(address);
+    }
+
+    private AddressResponse mapToResponse(Address a) {
+        AddressResponse res = new AddressResponse();
+        res.setId(a.getId());
+        res.setLabel(a.getLabel());
+        res.setFullAddress(a.getFullAddress());
+        res.setProvince(a.getProvince());
+        res.setDistrict(a.getDistrict());
+        res.setWard(a.getWard());
+        res.setPhone(a.getPhone());
+        res.setDefault(a.isDefault());
+        return res;
+    }
+}
+
+
+===== ./fitsera-backend/src/main/java/com/fitsera/fitsera_backend/service/ListingService.java =====
+package com.fitsera.fitsera_backend.service;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Service;
+
+import com.fitsera.fitsera_backend.dto.ListingRequest;
+import com.fitsera.fitsera_backend.dto.ListingResponse;
+import com.fitsera.fitsera_backend.model.Listing;
+import com.fitsera.fitsera_backend.model.ListingStatus;
+import com.fitsera.fitsera_backend.model.Product;
+import com.fitsera.fitsera_backend.repository.ListingRepository;
+import com.fitsera.fitsera_backend.repository.ProductRepository;
+
+@Service
+public class ListingService {
+    private final ListingRepository listingRepository;
+    private final ProductRepository productRepository;
+
+    public ListingService(ListingRepository listingRepository, ProductRepository productRepository) {
+        this.listingRepository = listingRepository;
+        this.productRepository = productRepository;
+    }
+
+    public ListingResponse createListing(ListingRequest request) {
+        Product product = productRepository.findById(request.getProductId())
+                .orElseThrow(() -> new RuntimeException("Product not found"));
+
+        Listing listing = Listing.builder()
+                .sku(request.getSku())
+                .product(product)
+                .size(request.getSize())
+                .color(request.getColor())
+                .pricePerDay(request.getPricePerDay())
+                .depositAmount(request.getDepositAmount())
+                .status(ListingStatus.valueOf(request.getStatus()))
+                .conditionScore(request.getConditionScore())
+                .build();
+
+        Listing saved = listingRepository.save(listing);
+        return mapToResponse(saved);
+    }
+
+    public List<ListingResponse> getAllListings() {
+        return listingRepository.findAll().stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+
+    public ListingResponse getListing(Long id) {
+        Listing listing = listingRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Listing not found"));
+        return mapToResponse(listing);
+    }
+
+    private ListingResponse mapToResponse(Listing listing) {
+        ListingResponse res = new ListingResponse();
+        res.setId(listing.getId());
+        res.setSku(listing.getSku());
+        res.setProductId(listing.getProduct().getId());
+        res.setProductTitle(listing.getProduct().getTitle());
+        res.setSize(listing.getSize());
+        res.setColor(listing.getColor());
+        res.setPricePerDay(listing.getPricePerDay());
+        res.setDepositAmount(listing.getDepositAmount());
+        res.setStatus(listing.getStatus().name());
+        res.setConditionScore(listing.getConditionScore());
+        return res;
+    }
+
+    public Listing updateListing(Long id, Listing update) {
+        Listing existing = listingRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Listing not found"));
+        existing.setSku(update.getSku());
+        existing.setSize(update.getSize());
+        existing.setColor(update.getColor());
+        existing.setPricePerDay(update.getPricePerDay());
+        existing.setDepositAmount(update.getDepositAmount());
+        existing.setStatus(update.getStatus());
+        existing.setConditionScore(update.getConditionScore());
+        return listingRepository.save(existing);
+    }
+
+    public void deleteListing(Long id) {
+        Listing listing = listingRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Listing not found"));
+        listingRepository.delete(listing);
+    }
+
+    public List<Listing> filterListings(Long productId, String size, String status,
+                                        LocalDate from, LocalDate to) {
+        if (productId != null) return listingRepository.findByProductId(productId);
+        if (size != null) return listingRepository.findBySize(size);
+        if (status != null) return listingRepository.findByStatus(status);
+        if (from != null && to != null) return listingRepository.findAvailableListings(from, to);
+        return listingRepository.findAll();
+    }
+}
+
+
