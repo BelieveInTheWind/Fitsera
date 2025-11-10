@@ -1,14 +1,55 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Star, Heart, ArrowLeft, ArrowRight } from 'lucide-react';
 
 const ProductDetail = ({ product, onAddToCart, onAddToWishlist, isInWishlist, onClose }) => {
   const [selectedSize, setSelectedSize] = useState('');
   const [rentalDuration, setRentalDuration] = useState('4');
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [reviews, setReviews] = useState([]);
+  const [bookings, setBookings] = useState([]);
+  const [meta, setMeta] = useState({ title: product?.name || '', images: product?.images || [] });
+  const API = 'http://localhost:8080';
 
   const sizes = ['8', '10', '12', '14', '16'];
   const durations = ['4', '8', '20'];
-  const productImages = [product.image, product.image, product.image];
+  const productImages = useMemo(() => {
+    if (meta.images && meta.images.length) return meta.images;
+    if (product?.image) return [product.image, product.image, product.image];
+    return ['/api/placeholder/400/500'];
+  }, [meta.images, product?.image]);
+
+  useEffect(() => {
+    // If a real listing id is provided on product.id, load listing meta, reviews and bookings
+    const load = async () => {
+      try {
+        if (!product?.id) return;
+        // Listing details -> get productId/title/images
+        const lr = await fetch(`${API}/api/v1/listings/${product.id}`);
+        if (lr.ok) {
+          const l = await lr.json();
+          setMeta({ title: l.productTitle || product?.name || '', images: l.imageUrl ? [l.imageUrl] : [] });
+          // reviews by product
+          if (l.productId) {
+            const rr = await fetch(`${API}/api/v1/reviews/product/${l.productId}`);
+            if (rr.ok) setReviews(await rr.json());
+          }
+        }
+        // bookings for listing
+        const br = await fetch(`${API}/api/v1/listings/${product.id}/bookings`);
+        if (br.ok) {
+          const all = await br.json();
+          const today = new Date(); today.setHours(0,0,0,0);
+          const upcoming = (Array.isArray(all) ? all : []).filter(b => {
+            const [y,m,d] = String(b.endDate||'').split('-').map(Number);
+            if (!y) return false; const end = new Date(y, m-1, d); end.setHours(0,0,0,0);
+            return end >= today;
+          });
+          setBookings(upcoming);
+        }
+      } catch {}
+    };
+    load();
+  }, [product?.id]);
 
   const relatedProducts = [
     {
@@ -37,29 +78,13 @@ const ProductDetail = ({ product, onAddToCart, onAddToWishlist, isInWishlist, on
     }
   ];
 
-  const customerFeedback = [
-    {
-      id: 1,
-      name: 'Sarah Anderson',
-      rating: 5,
-      comment: 'Perfect fit and beautiful design! The quality exceeded my expectations.',
-      date: '2 days ago'
-    },
-    {
-      id: 2,
-      name: 'Emma Johnson',
-      rating: 4,
-      comment: 'Great dress for the occasion. The rental process was smooth and easy.',
-      date: '1 week ago'
-    },
-    {
-      id: 3,
-      name: 'Lisa Wong',
-      rating: 5,
-      comment: 'Absolutely gorgeous! Received so many compliments at the event.',
-      date: '2 weeks ago'
-    }
-  ];
+  const customerFeedback = reviews.map(r => ({
+    id: r.id,
+    name: r.userName || 'Anonymous',
+    rating: r.rating || 0,
+    comment: r.comment || '-',
+    date: r.createdAt ? new Date(r.createdAt).toLocaleDateString() : ''
+  }));
 
   const handleAddToCart = () => {
     if (!selectedSize) {
@@ -92,7 +117,7 @@ const ProductDetail = ({ product, onAddToCart, onAddToWishlist, isInWishlist, on
           <div className="relative">
             <img 
               src={productImages[currentImageIndex]} 
-              alt={product.name}
+              alt={meta.title || product.name}
               className="w-full h-96 object-cover rounded-lg"
             />
             <button
@@ -270,7 +295,27 @@ const ProductDetail = ({ product, onAddToCart, onAddToWishlist, isInWishlist, on
               <p className="text-gray-700">{review.comment}</p>
             </div>
           ))}
+          {customerFeedback.length === 0 && (
+            <div className="text-gray-600">No reviews yet.</div>
+          )}
         </div>
+      </div>
+
+      <div className="mt-16">
+        <h2 className="text-2xl font-bold mb-6">Upcoming Booked Dates</h2>
+        {bookings.length === 0 ? (
+          <div className="text-gray-600">No future bookings. This item is fully available.</div>
+        ) : (
+          <ul className="space-y-2 max-h-64 overflow-auto">
+            {bookings.map((b, idx) => (
+              <li key={idx} className="flex justify-between border rounded px-3 py-2 text-sm">
+                <span>{b.startDate}</span>
+                <span className="text-gray-500">to</span>
+                <span>{b.endDate}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className="mt-16">
@@ -300,7 +345,7 @@ const ProductDetail = ({ product, onAddToCart, onAddToWishlist, isInWishlist, on
   );
 };
 
-const ProductDetailDemo = () => {
+export const ProductDetailDemo = () => {
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
 
@@ -340,4 +385,4 @@ const ProductDetailDemo = () => {
   );
 };
 
-export default ProductDetailDemo;
+export default ProductDetail;

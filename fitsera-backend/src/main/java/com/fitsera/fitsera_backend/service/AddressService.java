@@ -3,7 +3,9 @@ package com.fitsera.fitsera_backend.service;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.fitsera.fitsera_backend.dto.AddressRequest;
 import com.fitsera.fitsera_backend.dto.AddressResponse;
@@ -23,12 +25,14 @@ public class AddressService {
     }
 
     public List<AddressResponse> getUserAddresses(Long userId) {
-        User user = userRepository.findById(userId).orElseThrow();
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
         return addressRepository.findByUser(user).stream().map(this::mapToResponse).collect(Collectors.toList());
     }
 
     public AddressResponse addAddress(Long userId, AddressRequest req) {
-        User user = userRepository.findById(userId).orElseThrow();
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
         Address address = Address.builder()
                 .user(user)
                 .label(req.getLabel())
@@ -36,6 +40,10 @@ public class AddressService {
                 .province(req.getProvince())
                 .district(req.getDistrict())
                 .ward(req.getWard())
+                .streetNumber(req.getStreetNumber())
+                .suburb(req.getSuburb())
+                .city(req.getCity())
+                .postCode(req.getPostCode())
                 .phone(req.getPhone())
                 .isDefault(req.isDefault())
                 .build();
@@ -43,15 +51,20 @@ public class AddressService {
     }
 
     public AddressResponse updateAddress(Long userId, Long addressId, AddressRequest req) {
-        Address address = addressRepository.findById(addressId).orElseThrow();
+        Address address = addressRepository.findById(addressId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Address not found"));
         if (!address.getUser().getId().equals(userId)) {
-            throw new RuntimeException("Unauthorized to update address");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Unauthorized to update address");
         }
         address.setLabel(req.getLabel());
         address.setFullAddress(req.getFullAddress());
         address.setProvince(req.getProvince());
         address.setDistrict(req.getDistrict());
         address.setWard(req.getWard());
+        address.setStreetNumber(req.getStreetNumber());
+        address.setSuburb(req.getSuburb());
+        address.setCity(req.getCity());
+        address.setPostCode(req.getPostCode());
         address.setPhone(req.getPhone());
         address.setDefault(req.isDefault());
 
@@ -59,9 +72,10 @@ public class AddressService {
     }
 
     public void deleteAddress(Long userId, Long addressId) {
-        Address address = addressRepository.findById(addressId).orElseThrow();
+        Address address = addressRepository.findById(addressId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Address not found"));
         if (!address.getUser().getId().equals(userId)) {
-            throw new RuntimeException("Unauthorized to delete address");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Unauthorized to delete address");
         }
         addressRepository.delete(address);
     }
@@ -74,6 +88,10 @@ public class AddressService {
         res.setProvince(a.getProvince());
         res.setDistrict(a.getDistrict());
         res.setWard(a.getWard());
+        res.setStreetNumber(a.getStreetNumber());
+        res.setSuburb(a.getSuburb());
+        res.setCity(a.getCity());
+        res.setPostCode(a.getPostCode());
         res.setPhone(a.getPhone());
         res.setDefault(a.isDefault());
         return res;

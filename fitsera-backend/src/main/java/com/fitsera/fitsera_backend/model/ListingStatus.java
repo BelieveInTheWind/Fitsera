@@ -4,5 +4,6 @@ public enum ListingStatus {
     AVAILABLE,
     RENTED,
     MAINTENANCE,
-    BLOCKED
+    BLOCKED,
+    UNAVAILABLE
 }

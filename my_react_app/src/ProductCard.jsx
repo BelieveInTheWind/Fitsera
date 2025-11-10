@@ -1,17 +1,17 @@
 import React from 'react';
 import { Heart, Star } from 'lucide-react';
 
-const ProductCard = ({ product, onAddToCart, onAddToWishlist, isInWishlist }) => {
+const ProductCard = ({ product, onAddToCart, onAddToWishlist, isInWishlist, onView }) => {
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-      <div className="relative">
+      <div className="relative cursor-pointer" onClick={() => onView && onView()}>
         <img 
           src={product.imageUrl}   
           alt={product.title}      
           className="w-full h-64 object-cover"
         />
         <button
-          onClick={() => onAddToWishlist(product)}
+          onClick={(e) => { e.stopPropagation(); onAddToWishlist(product); }}
           className="absolute top-2 right-2 p-2 bg-white rounded-full shadow-md hover:bg-gray-50"
         >
           <Heart className={`w-4 h-4 ${isInWishlist ? 'fill-red-500 text-red-500' : 'text-gray-600'}`} />
@@ -19,8 +19,11 @@ const ProductCard = ({ product, onAddToCart, onAddToWishlist, isInWishlist }) =>
       </div>
       
       <div className="p-4">
-        <h3 className="font-semibold text-lg mb-1">{product.title}</h3>  
-        <p className="text-gray-600 text-sm mb-2">{product.brand}</p>
+        <h3 className="font-semibold text-lg mb-1 cursor-pointer" onClick={() => onView && onView()}>{product.title}</h3>  
+        <p className="text-gray-600 text-sm mb-1">{product.brand}</p>
+        { (product.size || product.listing?.size) && (
+          <p className="text-gray-600 text-sm mb-2">Size: {product.size || product.listing?.size}</p>
+        )}
         <div className="flex items-center mb-2">
           <span className="text-lg font-bold text-green-600">${product.price}</span>
           {product.originalPrice && (

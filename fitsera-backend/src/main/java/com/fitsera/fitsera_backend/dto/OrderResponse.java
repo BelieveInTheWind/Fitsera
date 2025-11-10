@@ -1,12 +1,14 @@
 package com.fitsera.fitsera_backend.dto;
 
 
+import java.time.OffsetDateTime;
 import java.util.List;
 
 public class OrderResponse {
     private Long id;
     private String status;
     private List<OrderItemResponse> items;
+    private OffsetDateTime createdAt;
 
     public Long getId() {
         return id;
@@ -28,4 +30,7 @@ public class OrderResponse {
     public void setItems(List<OrderItemResponse> items) {
         this.items = items;
     }
+
+    public OffsetDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(OffsetDateTime createdAt) { this.createdAt = createdAt; }
 }

@@ -7,6 +7,7 @@ import lombok.*;
 
 @Entity
 @Table(name = "listing_bookings")
+@lombok.Data
 public class ListingBooking {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

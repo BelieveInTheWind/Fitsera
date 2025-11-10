@@ -1,12 +1,55 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Star, Search, ShoppingCart, User, Menu } from 'lucide-react';
 import Header from './Header';
 import Footer from './Footer';
+import ProductList from './ProductList';
 
-const FilterSidebar = () => {
+const FilterSidebar = ({ openListing, initialFilters = {} }) => {
   const [selectedColors, setSelectedColors] = useState([]);
   const [selectedSizes, setSelectedSizes] = useState([]);
   const [priceRange, setPriceRange] = useState([0, 200]);
+  const [selectedBrands, setSelectedBrands] = useState(() => initialFilters.brand ? [initialFilters.brand] : []);
+  const [selectedCategories, setSelectedCategories] = useState(() => initialFilters.categoryId ? [initialFilters.categoryId] : []);
+  const [selectedOccasion, setSelectedOccasion] = useState(() => initialFilters.tag || '');
+  const [availableBrands, setAvailableBrands] = useState([]);
+  const [availableCategories, setAvailableCategories] = useState([]);
+  const [availableOccasions, setAvailableOccasions] = useState([]);
+  const [availableColors, setAvailableColors] = useState([]);
+
+  useEffect(() => {
+    const loadFacets = async () => {
+      try {
+        const res = await fetch('http://localhost:8080/api/v1/listings/facets');
+        if (!res.ok) throw new Error('Failed to load facets');
+        const data = await res.json();
+        setAvailableBrands(data.brands || []);
+        setAvailableCategories(data.categories || []);
+        setAvailableColors((data.colors || []).map(c => String(c).toLowerCase()));
+      } catch (e) {
+        console.error('Error loading facets', e);
+      }
+    };
+    loadFacets();
+  }, []);
+
+  useEffect(() => {
+    const loadOccasions = async () => {
+      try {
+        const res = await fetch('http://localhost:8080/api/v1/listings/occasions');
+        if (res.ok) setAvailableOccasions(await res.json());
+      } catch (e) {
+        console.error('Error loading occasions', e);
+      }
+    };
+    loadOccasions();
+  }, []);
+
+  useEffect(() => {
+    if (initialFilters.brand) setSelectedBrands([initialFilters.brand]);
+    if (initialFilters.categoryId) setSelectedCategories([initialFilters.categoryId]);
+    if (initialFilters.tag) setSelectedOccasion(initialFilters.tag);
+    // price range and color/size could also be seeded here if provided
+  }, [JSON.stringify(initialFilters)]);
 
   const products = [
     {
@@ -65,26 +108,14 @@ const FilterSidebar = () => {
     }
   ];
 
-  const colors = [
-    { name: 'Red', value: 'red', color: 'bg-red-500' },
-    { name: 'Orange', value: 'orange', color: 'bg-orange-500' },
-    { name: 'Yellow', value: 'yellow', color: 'bg-yellow-500' },
-    { name: 'Green', value: 'green', color: 'bg-green-500' },
-    { name: 'Blue', value: 'blue', color: 'bg-blue-500' },
-    { name: 'Purple', value: 'purple', color: 'bg-purple-500' },
-    { name: 'Pink', value: 'pink', color: 'bg-pink-500' },
-    { name: 'White', value: 'white', color: 'bg-gray-100 border' },
-    { name: 'Black', value: 'black', color: 'bg-black' }
-  ];
+  const fallbackColors = ['red','orange','yellow','green','blue','purple','pink','white','black'];
+  const colors = availableColors.length === 0 ? fallbackColors : availableColors;
 
   const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+  const occasions = ['WEDDING','BIRTHDAY','PARTY','DATE NIGHT','COCKTAIL','FORMAL','FESTIVAL','BRIDESMAID'];
 
   const toggleColor = (color) => {
-    setSelectedColors(prev => 
-      prev.includes(color) 
-        ? prev.filter(c => c !== color)
-        : [...prev, color]
-    );
+    setSelectedColors(prev => (prev[0] === color ? [] : [color]));
   };
 
   const toggleSize = (size) => {
@@ -92,6 +123,22 @@ const FilterSidebar = () => {
       prev.includes(size) 
         ? prev.filter(s => s !== size)
         : [...prev, size]
+    );
+  };
+
+  const toggleBrand = (brand) => {
+    setSelectedBrands(prev =>
+      prev.includes(brand)
+        ? prev.filter(b => b !== brand)
+        : [...prev, brand]
+    );
+  };
+
+  const toggleCategory = (id) => {
+    setSelectedCategories(prev =>
+      prev.includes(id)
+        ? prev.filter(c => c !== id)
+        : [...prev, id]
     );
   };
 
@@ -116,21 +163,17 @@ const FilterSidebar = () => {
               <div className="mb-6">
                 <h3 className="font-medium mb-3">Category</h3>
                 <div className="space-y-2">
-                  <label className="flex items-center">
-                    <input type="checkbox" className="rounded text-green-600" />
-                    <span className="ml-2 text-sm">Dresses</span>
-                    <span className="ml-auto text-xs text-gray-500">24</span>
-                  </label>
-                  <label className="flex items-center">
-                    <input type="checkbox" className="rounded text-green-600" />
-                    <span className="ml-2 text-sm">Tops</span>
-                    <span className="ml-auto text-xs text-gray-500">18</span>
-                  </label>
-                  <label className="flex items-center">
-                    <input type="checkbox" className="rounded text-green-600" />
-                    <span className="ml-2 text-sm">Jeans</span>
-                    <span className="ml-auto text-xs text-gray-500">12</span>
-                  </label>
+                  {availableCategories.map((cat) => (
+                    <label key={cat.id} className="flex items-center">
+                      <input
+                        type="checkbox"
+                        className="rounded text-green-600"
+                        checked={selectedCategories.includes(cat.id)}
+                        onChange={() => toggleCategory(cat.id)}
+                      />
+                      <span className="ml-2 text-sm">{cat.name}</span>
+                    </label>
+                  ))}
                 </div>
               </div>
 
@@ -154,35 +197,54 @@ const FilterSidebar = () => {
 
               <div className="mb-6">
                 <h3 className="font-medium mb-3">Color</h3>
-                <div className="grid grid-cols-3 gap-2">
-                  {colors.map((color) => (
-                    <button
-                      key={color.value}
-                      onClick={() => toggleColor(color.value)}
-                      className={`w-8 h-8 rounded-full ${color.color} ${
-                        selectedColors.includes(color.value) ? 'ring-2 ring-gray-400 ring-offset-2' : ''
-                      }`}
-                      title={color.name}
-                    />
-                  ))}
+                <div className="flex flex-wrap gap-2">
+                  {colors.map((value) => {
+                    const v = String(value).toLowerCase();
+                    const label = v.charAt(0).toUpperCase() + v.slice(1);
+                    const selected = selectedColors.includes(v);
+                    return (
+                      <button
+                        key={v}
+                        onClick={() => toggleColor(v)}
+                        className={`px-3 py-1 rounded-full text-sm border ${selected ? 'bg-green-100 border-green-500 text-green-700' : 'border-gray-300 hover:border-gray-400'}`}
+                        title={label}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
               <div className="mb-6">
                 <h3 className="font-medium mb-3">Brand</h3>
                 <div className="space-y-2">
-                  <label className="flex items-center">
-                    <input type="checkbox" className="rounded text-green-600" />
-                    <span className="ml-2 text-sm">Zara</span>
-                  </label>
-                  <label className="flex items-center">
-                    <input type="checkbox" className="rounded text-green-600" />
-                    <span className="ml-2 text-sm">H&M</span>
-                  </label>
-                  <label className="flex items-center">
-                    <input type="checkbox" className="rounded text-green-600" />
-                    <span className="ml-2 text-sm">Nike</span>
-                  </label>
+                  {availableBrands.map((b) => (
+                    <label key={b} className="flex items-center">
+                      <input
+                        type="checkbox"
+                        className="rounded text-green-600"
+                        checked={selectedBrands.includes(b)}
+                        onChange={() => toggleBrand(b)}
+                      />
+                      <span className="ml-2 text-sm">{b}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mb-6">
+                <h3 className="font-medium mb-3">Occasion</h3>
+                <div className="flex flex-wrap gap-2">
+                  {(availableOccasions.length ? availableOccasions : occasions).map((o) => (
+                    <button
+                      key={o}
+                      onClick={() => setSelectedOccasion(prev => prev === o ? '' : o)}
+                      className={`px-3 py-1 rounded-full text-sm border ${selectedOccasion === o ? 'bg-green-100 border-green-500 text-green-700' : 'border-gray-300 hover:border-gray-400'}`}
+                    >
+                      {o}
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -210,37 +272,19 @@ const FilterSidebar = () => {
           <div className="flex-1">
             
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {products.map((product) => (
-                <div key={product.id} className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow">
-                  <div className="aspect-w-3 aspect-h-4 relative">
-                    <img 
-                      src={product.image} 
-                      alt={product.name}
-                      className="w-full h-80 object-cover"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <h3 className="font-medium text-gray-900 mb-2">{product.name}</h3>
-                    <div className="flex items-center mb-2">
-                      <div className="flex">{renderStars(product.rating)}</div>
-                      <span className="ml-2 text-sm text-gray-600">({product.rating})</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-2">
-                        <span className="text-lg font-semibold text-gray-900">${product.price}</span>
-                        {product.originalPrice && (
-                          <span className="text-sm text-gray-500 line-through">${product.originalPrice}</span>
-                        )}
-                      </div>
-                      <button className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded text-sm transition-colors">
-                        Add to Cart
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ProductList
+              filters={{
+                size: selectedSizes[0] || undefined,
+                color: selectedColors[0] || undefined,
+                brand: selectedBrands[0] || undefined,
+                categoryId: selectedCategories[0] || undefined,
+                priceMin: priceRange[0],
+                priceMax: priceRange[1],
+                q: initialFilters.q || undefined,
+                tag: selectedOccasion || undefined
+              }}
+              openListing={openListing}
+            />
 
             <div className="flex justify-center mt-8">
               <nav className="flex space-x-2">

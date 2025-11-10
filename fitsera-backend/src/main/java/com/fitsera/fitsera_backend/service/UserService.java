@@ -21,6 +21,9 @@ public class UserService {
         info.setEmail(user.getEmail());
         info.setFullName(user.getFullName());
         info.setRoles(user.getRoles());
+        info.setPhone(user.getPhone());
+        info.setAvatarUrl(user.getAvatarUrl());
+        info.setBio(user.getBio());
         return info;
     }
 

@@ -28,14 +28,15 @@ public class AuthService {
 
     public UserInfo register(RegisterRequest req) {
         if (userRepository.existsByEmail(req.getEmail())) {
-            throw new RuntimeException("Email already exists");
+            throw new com.fitsera.fitsera_backend.web.EmailAlreadyExistsException("Email already exists");
         }
+        java.util.Set<String> defaultRoles = new java.util.HashSet<>(java.util.Collections.singleton("ROLE_USER"));
         User user = User.builder()
                 .email(req.getEmail())
                 .password(passwordEncoder.encode(req.getPassword()))
                 .fullName(req.getFullName())
                 .phone(req.getPhone())
-                .roles(Set.of("ROLE_USER"))
+                .roles(defaultRoles)
                 .build();
         user = userRepository.save(user);
 
@@ -44,6 +45,9 @@ public class AuthService {
         info.setEmail(user.getEmail());
         info.setFullName(user.getFullName());
         info.setRoles(user.getRoles());
+        info.setPhone(user.getPhone());
+        info.setAvatarUrl(user.getAvatarUrl());
+        info.setBio(user.getBio());
         return info;
     }
 
@@ -65,6 +69,9 @@ public class AuthService {
         info.setEmail(user.getEmail());
         info.setFullName(user.getFullName());
         info.setRoles(user.getRoles());
+        info.setPhone(user.getPhone());
+        info.setAvatarUrl(user.getAvatarUrl());
+        info.setBio(user.getBio());
         res.setUser(info);
         return res;
     }
@@ -78,6 +85,9 @@ public class AuthService {
     info.setEmail(user.getEmail());
     info.setFullName(user.getFullName());
     info.setRoles(user.getRoles());
+    info.setPhone(user.getPhone());
+    info.setAvatarUrl(user.getAvatarUrl());
+    info.setBio(user.getBio());
     return info;
     }
 

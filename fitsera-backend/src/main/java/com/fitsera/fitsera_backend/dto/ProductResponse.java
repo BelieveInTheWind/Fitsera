@@ -14,4 +14,6 @@ public class ProductResponse {
     private List<String> tags;
     private List<String> images;
     private String attributes;
+    private Double averageRating;
+    private Integer reviewCount;
 }

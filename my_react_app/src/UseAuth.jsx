@@ -1,7 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const UseAuth = () => {
   const [currentScreen, setCurrentScreen] = useState('login');
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setUser] = useState(null);
+  const [selectedListingId, setSelectedListingId] = useState(null);
+  const [rentalInitialFilters, setRentalInitialFilters] = useState({});
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     email: '',
@@ -12,11 +16,8 @@ const UseAuth = () => {
   });
 
   const handleLogin = () => {
-    if (formData.email === 'huy@gmail.com' && formData.password === '12345678') {
-      setCurrentScreen("home");
-    } else {
-      alert('Invalid email or password');
-    }
+    setIsAuthenticated(true);
+    setCurrentScreen('homePage');
   };
 
   const handleInputChange = (field, value) => {
@@ -51,20 +52,51 @@ const UseAuth = () => {
     setCurrentScreen(screen);
   };
 
+  const openListing = (listingId) => {
+    setSelectedListingId(listingId);
+    setCurrentScreen('productDetail');
+  };
+
+  const openRentalWithFilters = (filters) => {
+    setRentalInitialFilters(filters || {});
+    setCurrentScreen('oneTimeRental');
+  };
+
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
   };
+
+  useEffect(() => {
+    const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
+    if (token) {
+      setIsAuthenticated(true);
+      // Optionally fetch user profile here if needed and setUser(...)
+      setCurrentScreen((prev) => (prev === 'login' ? 'homePage' : prev));
+    }
+  }, []);
 
   return {
     currentScreen,
     showPassword,
     formData,
+    isAuthenticated,
+    user,
+    selectedListingId,
+    rentalInitialFilters,
     handleInputChange,
     handlePinChange,
     resetForm,
     navigateToScreen,
+    openListing,
+    openRentalWithFilters,
     togglePasswordVisibility,
-    handleLogin
+    handleLogin,
+    handleLogout: () => {
+      localStorage.removeItem('token');
+      setIsAuthenticated(false);
+      setUser(null);
+      setCurrentScreen('login');
+    }
   };
 };
 

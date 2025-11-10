@@ -10,4 +10,7 @@ public class UserInfo {
     private String email;
     private Set<String> roles;
     private String fullName;
+    private String phone;
+    private String avatarUrl;
+    private String bio;
 }

@@ -17,6 +17,7 @@ import com.fitsera.fitsera_backend.model.Product;
 import com.fitsera.fitsera_backend.model.Tag;
 import com.fitsera.fitsera_backend.repository.CategoryRepository;
 import com.fitsera.fitsera_backend.repository.ProductRepository;
+import com.fitsera.fitsera_backend.repository.ReviewRepository;
 import com.fitsera.fitsera_backend.repository.TagRepository;
 
 import jakarta.persistence.criteria.Predicate;
@@ -26,13 +27,16 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
     private final TagRepository tagRepository;
+    private final ReviewRepository reviewRepository;
 
     public ProductService(ProductRepository productRepository,
                           CategoryRepository categoryRepository,
-                          TagRepository tagRepository) {
+                          TagRepository tagRepository,
+                          ReviewRepository reviewRepository) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
         this.tagRepository = tagRepository;
+        this.reviewRepository = reviewRepository;
     }
 
     // CREATE
@@ -130,10 +134,23 @@ public class ProductService {
         res.setTitle(product.getTitle());
         res.setDescription(product.getDescription());
         res.setBrand(product.getBrand());
-        res.setCategoryName(product.getCategory().getName());
-        res.setTags(product.getTags().stream().map(Tag::getName).collect(Collectors.toList()));
-        res.setImages(product.getImages());
+        res.setCategoryName(product.getCategory() != null ? product.getCategory().getName() : null);
+        res.setTags(product.getTags() != null
+                ? product.getTags().stream().map(Tag::getName).collect(Collectors.toList())
+                : java.util.List.of());
+        res.setImages(product.getImages() != null ? product.getImages() : java.util.List.of());
         res.setAttributes(product.getAttributes());
+        try {
+            var reviews = reviewRepository.findByProduct_Id(product.getId());
+            int count = reviews != null ? reviews.size() : 0;
+            double avg = 0.0;
+            if (count > 0) {
+                avg = reviews.stream().filter(r -> r.getRating() != null).mapToInt(r -> r.getRating()).average().orElse(0.0);
+            }
+            res.setReviewCount(count);
+            res.setAverageRating(count > 0 ? Math.round(avg * 10.0) / 10.0 : 0.0);
+        } catch (Exception ignored) {}
         return res;
     }
 }
+

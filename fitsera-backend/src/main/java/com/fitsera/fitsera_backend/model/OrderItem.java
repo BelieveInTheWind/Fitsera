@@ -1,5 +1,7 @@
 package com.fitsera.fitsera_backend.model;
 
+import java.time.LocalDate;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -32,4 +34,7 @@ public class OrderItem {
 
     private int days;       
     private double price;   
+
+    private LocalDate rentalStart;
+    private LocalDate rentalEnd;
 }

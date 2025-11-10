@@ -8,10 +8,14 @@ public class ListingResponse {
     private String sku;
     private Long productId;
     private String productTitle;
+    private String productBrand;
+    private String imageUrl;
     private String size;
     private String color;
     private Double pricePerDay;
     private Double depositAmount;
     private String status;
     private Integer conditionScore;
+    private Double productAverageRating;
+    private Integer productReviewCount;
 }

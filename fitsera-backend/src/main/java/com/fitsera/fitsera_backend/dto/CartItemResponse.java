@@ -9,6 +9,8 @@ public class CartItemResponse {
     private Long id;
     private Long listingId;
     private String listingSku;
+    private String productTitle;
+    private String imageUrl;
     private Double pricePerDay;
     private Integer qty;
     private LocalDate rentalStart;

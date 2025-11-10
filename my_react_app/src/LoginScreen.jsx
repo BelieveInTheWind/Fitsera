@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import AuthLayout from './AuthLayout';
 
-const LoginScreen = ({ navigateToScreen }) => {
+const LoginScreen = ({ navigateToScreen, handleLogin: setAuthed, showPassword: showPasswordProp, togglePasswordVisibility: togglePw }) => {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -18,10 +18,11 @@ const LoginScreen = ({ navigateToScreen }) => {
   };
 
   const togglePasswordVisibility = () => {
+    if (togglePw) togglePw();
     setShowPassword(prev => !prev);
   };
 
-  const handleLogin = async (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
 
     try {
@@ -40,10 +41,12 @@ const LoginScreen = ({ navigateToScreen }) => {
       const userData = await response.json();
       console.log('Login success:', userData);
 
-      if (userData.token) {
-        localStorage.setItem('token', userData.token);
+      const token = userData.accessToken || userData.token;
+      if (token) {
+        localStorage.setItem('token', token);
       }
 
+      if (setAuthed) setAuthed();
       if (navigateToScreen) navigateToScreen('homePage');
 
     } catch (error) {
@@ -55,7 +58,7 @@ const LoginScreen = ({ navigateToScreen }) => {
   return (
     <AuthLayout title={"Log in"} >
       <div>
-        <form onSubmit={handleLogin} className="space-y-4">
+        <form onSubmit={onSubmit} className="space-y-4">
           <input
             type="email"
             placeholder="Email"

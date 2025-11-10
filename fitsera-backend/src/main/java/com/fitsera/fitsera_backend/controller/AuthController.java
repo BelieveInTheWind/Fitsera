@@ -29,7 +29,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<UserInfo> register(@RequestBody RegisterRequest req) {
+    public ResponseEntity<UserInfo> register(@jakarta.validation.Valid @RequestBody RegisterRequest req) {
         return ResponseEntity.status(201).body(authService.register(req));
     }
 

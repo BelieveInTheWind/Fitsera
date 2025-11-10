@@ -17,6 +17,9 @@ import Occasion from './Occasion';
 import FilterSidebar from './FilterSidebar';
 import Cart from './Cart';
 import Profile from './Profile';
+import ProductPage from './ProductPage';
+import Checkout from './Checkout';
+import OrderSuccess from './OrderSuccess';
 
 const App = () => {
   const {
@@ -25,10 +28,14 @@ const App = () => {
     formData,
     isAuthenticated,
     user,
+    selectedListingId,
+    rentalInitialFilters,
     handleInputChange,
     handlePinChange,
     resetForm,
     navigateToScreen,
+    openListing,
+    openRentalWithFilters,
     togglePasswordVisibility,
     handleLogin,
     handleLogout,
@@ -80,21 +87,27 @@ const App = () => {
           />
         );
       case 'homePage':
-        return <HomePage navigateToScreen={navigateToScreen} />;
+        return <HomePage navigateToScreen={navigateToScreen} openListing={openListing} openRentalWithFilters={openRentalWithFilters} />;
       case 'wishList':
-        return <WishList navigateToScreen={navigateToScreen} />;
+        return <WishList navigateToScreen={navigateToScreen} openListing={openListing} />;
       case 'occasions':
-        return <Occasion navigateToScreen={navigateToScreen} />;
+        return <Occasion openRentalWithFilters={openRentalWithFilters} />;
       case 'howItWorks':
         return <HowItWorks navigateToScreen={navigateToScreen} />;
       case 'brands':
-        return <Brand navigateToScreen={navigateToScreen} />;
+        return <Brand navigateToScreen={navigateToScreen} openRentalWithFilters={openRentalWithFilters} />;
       case 'oneTimeRental':
-        return <FilterSidebar navigateToScreen={navigateToScreen} />;
+        return <FilterSidebar navigateToScreen={navigateToScreen} openListing={openListing} initialFilters={rentalInitialFilters} />;
+      case 'productDetail':
+        return <ProductPage navigateToScreen={navigateToScreen} listingId={selectedListingId} />;
       case 'profile':
         return <Profile navigateToScreen={navigateToScreen} user={user} />;
       case 'cart':
         return <Cart navigateToScreen={navigateToScreen} />;
+      case 'checkout':
+        return <Checkout navigateToScreen={navigateToScreen} />;
+      case 'orderSuccess':
+        return <OrderSuccess navigateToScreen={navigateToScreen} />;
       default:
         return (
           <LoginScreen
@@ -109,7 +122,7 @@ const App = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-100">
-      {!['login', 'signup', 'forgotPassword', 'newPassword', 'passwordSuccess'].includes(
+      {!['login', 'signup', 'forgotPassword', 'pinVerification', 'newPassword', 'passwordSuccess'].includes(
         currentScreen
       ) && <Header
         navigateToScreen={navigateToScreen}
@@ -117,11 +130,12 @@ const App = () => {
         isAuthenticated={isAuthenticated}
         user={user}
         handleLogout={handleLogout}
+        openRentalWithFilters={openRentalWithFilters}
       />}
 
       <div className="flex-1 p-4">{renderScreen()}</div>
 
-      {!['login', 'signup', 'forgotPassword', 'newPassword', 'passwordSuccess'].includes(
+      {!['login', 'signup', 'forgotPassword', 'pinVerification', 'newPassword', 'passwordSuccess'].includes(
         currentScreen
       ) && <Footer />}
     </div>

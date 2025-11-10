@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.fitsera.fitsera_backend.dto.CartItemRequest;
 import com.fitsera.fitsera_backend.dto.CartResponse;
+import com.fitsera.fitsera_backend.dto.OrderResponse;
 import com.fitsera.fitsera_backend.model.User;
 import com.fitsera.fitsera_backend.repository.UserRepository;
 import com.fitsera.fitsera_backend.service.CartService;
@@ -29,7 +30,7 @@ public class CartController {
     }
 
     private User me(Authentication auth) {
-        String email = auth.getName(); 
+        String email = auth.getName();
         return userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
     }
 
@@ -59,5 +60,10 @@ public class CartController {
     public ResponseEntity<Void> clear(Authentication auth) {
         cartService.clear(me(auth));
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/checkout")
+    public ResponseEntity<OrderResponse> checkout(Authentication auth) {
+        return ResponseEntity.ok(cartService.checkout(me(auth)));
     }
 }
